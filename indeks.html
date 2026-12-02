@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Pembelajaran PJOK: Permainan Sepak Bola (Kelas 7 SMP)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Animasi transisi antar tab */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Pola garis lapangan hijau di header */
+        .pitch-pattern {
+            background-color: #15803d;
+            background-image: repeating-linear-gradient(
+                90deg,
+                #15803d,
+                #15803d 40px,
+                #166534 40px,
+                #166534 80px
+            );
+        }
+        /* Efek interaktif pada SVG lapangan */
+        .pitch-hotspot {
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .pitch-hotspot:hover {
+            fill: rgba(250, 204, 21, 0.35);
+            stroke: #facc15;
+            stroke-width: 3;
+        }
+        .pitch-hotspot.selected {
+            fill: rgba(250, 204, 21, 0.45);
+            stroke: #fef08a;
+            stroke-width: 3.5;
+        }
+        /* Custom scrollbar untuk navigasi mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Tema Lapangan Sepak Bola -->
+    <header class="pitch-pattern text-white relative overflow-hidden shadow-lg">
+        <!-- Dekorasi Garis Lapangan Putih Transparan -->
+        <div class="absolute inset-0 pointer-events-none opacity-20 flex items-center justify-center">
+            <div class="w-48 h-48 md:w-72 md:h-72 border-4 border-white rounded-full"></div>
+            <div class="h-full w-1 bg-white absolute"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 py-8 md:py-12 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-400 text-green-950 font-bold text-xs uppercase tracking-wider mb-3 shadow-sm">
+                        <i data-lucide="award" class="w-4 h-4"></i> Kurikulum Merdeka • Kelas 7 SMP
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight mb-2">
+                        Materi Pembelajaran PJOK:<br class="hidden sm:inline"> Permainan Sepak Bola (Kelas 7 SMP)
+                    </h1>
+                    <p class="text-green-100 text-sm sm:text-base max-w-2xl">
+                        Pelajari sejarah, ukuran lapangan interaktif, teknik dasar, peraturan resmi, hingga uji kemampuanmu lewat kuis seru!
+                    </p>
+                </div>
+
+                <!-- Ilustrasi Bola Sepak SVG -->
+                <div class="bg-white/15 backdrop-blur-sm p-4 rounded-2xl border border-white/25 flex items-center gap-4 shadow-inner">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-md text-slate-900">
+                        <svg class="w-12 h-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="46" fill="white" stroke="#1e293b" stroke-width="4"/>
+                            <polygon points="50,30 68,43 61,64 39,64 32,43" fill="#1e293b"/>
+                            <line x1="50" y1="30" x2="50" y2="6" stroke="#1e293b" stroke-width="3.5"/>
+                            <line x1="68" y1="43" x2="91" y2="35" stroke="#1e293b" stroke-width="3.5"/>
+                            <line x1="61" y1="64" x2="77" y2="85" stroke="#1e293b" stroke-width="3.5"/>
+                            <line x1="39" y1="64" x2="23" y2="85" stroke="#1e293b" stroke-width="3.5"/>
+                            <line x1="32" y1="43" x2="9" y2="35" stroke="#1e293b" stroke-width="3.5"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-xs text-green-200 font-medium">Permainan Bola Besar</p>
+                        <p class="font-bold text-lg text-white">11 vs 11 Pemain</p>
+                        <p class="text-xs text-yellow-300 font-semibold">2 x 45 Menit</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigasi Tab Interaktif -->
+    <nav class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-2 sm:px-4">
+            <div class="flex overflow-x-auto no-scrollbar py-2.5 gap-2" role="tablist">
+                <button onclick="switchTab('sejarah')" id="tab-sejarah" class="nav-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-green-600 text-white shadow-sm">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>1. Sejarah & Pengertian</span>
+                </button>
+                <button onclick="switchTab('sarana')" id="tab-sarana" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                    <span>2. Sarana & Lapangan</span>
+                </button>
+                <button onclick="switchTab('teknik')" id="tab-teknik" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="footprints" class="w-4 h-4"></i>
+                    <span>3. Teknik Dasar</span>
+                </button>
+                <button onclick="switchTab('peraturan')" id="tab-peraturan" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                    <span>4. Peraturan Dasar</span>
+                </button>
+                <button onclick="switchTab('kuis')" id="tab-kuis" class="nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="help-circle" class="w-4 h-4"></i>
+                    <span>5. Kuis Interaktif</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- =========================================================
+             TAB 1: SEJARAH & PENGERTIAN SINGKAT
+             ========================================================= -->
+        <section id="content-sejarah" class="tab-content active space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2.5 bg-green-100 text-green-700 rounded-xl">
+                        <i data-lucide="info" class="w-6 h-6"></i>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Apa Itu Permainan Sepak Bola?</h2>
+                </div>
+                <p class="text-slate-600 leading-relaxed text-base sm:text-lg mb-4">
+                    <strong class="text-slate-900">Sepak bola</strong> adalah cabang olahraga permainan bola besar yang dimainkan oleh <strong class="text-green-700">dua regu</strong> secara berlawanan. Setiap regu beranggotakan <strong class="text-green-700">11 pemain</strong> inti di lapangan (10 pemain lapangan dan 1 penjaga gawang/kiper).
+                </p>
+                <div class="bg-green-50 border-l-4 border-green-600 p-4 rounded-r-xl">
+                    <p class="text-sm sm:text-base text-green-900 font-medium">
+                        <strong>Tujuan Utama:</strong> Memasukkan bola sebanyak-banyaknya ke gawang lawan dan mempertahankan gawang sendiri agar tidak kemasukan bola, menggunakan kaki, kepala, atau seluruh anggota tubuh <em>kecuali</em> tangan dan lengan (kecuali kiper di dalam kotak penalti).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Timeline Sejarah Singkat -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                    <span class="inline-block px-3 py-1 bg-amber-100 text-amber-800 font-bold text-xs rounded-full mb-3">Abad ke-2 & ke-3 SM</span>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Asal Mula Kuno (Tsu Chu)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Permainan menendang bola kulit sudah dikenal di Tiongkok kuno dengan nama <em>Tsu Chu</em> untuk melatih ketangkasan tentara. Permainan serupa juga ada di Jepang (<em>Kemari</em>) dan Romawi Kuno.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                    <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 font-bold text-xs rounded-full mb-3">26 Oktober 1863</span>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Sepak Bola Modern (Inggris)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Inggris diakui sebagai negara pelopor sepak bola modern setelah dibentuknya <strong>The Football Association (FA)</strong> di London yang menyusun peraturan baku pertama kali.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                    <span class="inline-block px-3 py-1 bg-red-100 text-red-800 font-bold text-xs rounded-full mb-3">1904 & 1930</span>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2">Organisasi FIFA & PSSI</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Induk sepak bola dunia <strong>FIFA</strong> berdiri pada 21 Mei 1904 di Paris. Sedangkan di Indonesia berdiri <strong>PSSI</strong> pada <strong>19 April 1930</strong> di Yogyakarta yang diketuai oleh <strong>Ir. Soeratin Sosrosoegondo</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Manfaat Bermain Sepak Bola bagi Siswa SMP -->
+            <div class="bg-slate-800 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+                <h3 class="text-lg sm:text-xl font-bold mb-4 flex items-center gap-2 text-yellow-400">
+                    <i data-lucide="heart-pulse" class="w-5 h-5"></i> Manfaat Bermain Sepak Bola untuk Pelajar
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                    <div class="bg-slate-700/60 p-4 rounded-xl">
+                        <p class="font-bold text-white mb-1">1. Kebugaran Jasmani</p>
+                        <p class="text-slate-300">Melatih daya tahan jantung, paru-paru, kelincahan, dan kekuatan otot kaki.</p>
+                    </div>
+                    <div class="bg-slate-700/60 p-4 rounded-xl">
+                        <p class="font-bold text-white mb-1">2. Kerja Sama Tim</p>
+                        <p class="text-slate-300">Mengajarkan kekompakan, komunikasi, dan tidak egois saat bermain bersama teman.</p>
+                    </div>
+                    <div class="bg-slate-700/60 p-4 rounded-xl">
+                        <p class="font-bold text-white mb-1">3. Sportivitas & Disiplin</p>
+                        <p class="text-slate-300">Belajar menghormati keputusan wasit, menghargai lawan, dan menerima kemenangan/kekalahan.</p>
+                    </div>
+                    <div class="bg-slate-700/60 p-4 rounded-xl">
+                        <p class="font-bold text-white mb-1">4. Konsentrasi & Strategi</p>
+                        <p class="text-slate-300">Melatih pengambilan keputusan cepat saat mengoper atau mencari ruang kosong.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 2: SARANA & PRASARANA (LAPANGAN INTERAKTIF SVG)
+             ========================================================= -->
+        <section id="content-sarana" class="tab-content space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Diagram Lapangan Sepak Bola Interaktif</h2>
+                        <p class="text-sm text-slate-600">Klik pada bagian lapangan berwarna di bawah ini untuk melihat ukuran dan fungsinya!</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-yellow-100 text-yellow-800 px-3 py-1.5 rounded-lg self-start">
+                        <i data-lucide="mouse-pointer-click" class="w-4 h-4"></i> Klik Area Lapangan
+                    </span>
+                </div>
+
+                <!-- Grid Diagram SVG & Panel Informasi -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                    <!-- SVG Lapangan Sepak Bola -->
+                    <div class="lg:col-span-2 bg-green-700 p-3 sm:p-5 rounded-2xl shadow-inner border-4 border-green-800">
+                        <svg viewBox="0 0 600 380" class="w-full h-auto rounded-lg select-none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Rumput belang -->
+                            <rect x="0" y="0" width="600" height="380" fill="#16a34a"/>
+                            <rect x="60" y="0" width="60" height="380" fill="#15803d"/>
+                            <rect x="180" y="0" width="60" height="380" fill="#15803d"/>
+                            <rect x="300" y="0" width="60" height="380" fill="#15803d"/>
+                            <rect x="420" y="0" width="60" height="380" fill="#15803d"/>
+                            <rect x="540" y="0" width="60" height="380" fill="#15803d"/>
+
+                            <!-- Garis Tepi Lapangan (Touchline & Goal Line) -->
+                            <rect x="25" y="20" width="550" height="340" fill="none" stroke="white" stroke-width="3"/>
+
+                            <!-- Garis Tengah -->
+                            <line x1="300" y1="20" x2="300" y2="360" stroke="white" stroke-width="3"/>
+
+                            <!-- AREA INTERAKTIF 1: Lingkaran Tengah -->
+                            <circle onclick="showPitchInfo('tengah', this)" cx="300" cy="190" r="48" fill="rgba(255,255,255,0.08)" stroke="white" stroke-width="3" class="pitch-hotspot selected"/>
+                            <circle cx="300" cy="190" r="4" fill="white" pointer-events="none"/>
+
+                            <!-- AREA INTERAKTIF 2: Kotak Penalti Kiri -->
+                            <rect onclick="showPitchInfo('penalti', this)" x="25" y="95" width="90" height="190" fill="rgba(255,255,255,0.08)" stroke="white" stroke-width="3" class="pitch-hotspot"/>
+                            <!-- Kotak Penalti Kanan -->
+                            <rect onclick="showPitchInfo('penalti', this)" x="485" y="95" width="90" height="190" fill="rgba(255,255,255,0.08)" stroke="white" stroke-width="3" class="pitch-hotspot"/>
+
+                            <!-- AREA INTERAKTIF 3: Kotak Kiper (Goal Area) Kiri & Kanan -->
+                            <rect onclick="showPitchInfo('kiper', this)" x="25" y="140" width="32" height="100" fill="rgba(255,255,255,0.1)" stroke="white" stroke-width="2.5" class="pitch-hotspot"/>
+                            <rect onclick="showPitchInfo('kiper', this)" x="543" y="140" width="32" height="100" fill="rgba(255,255,255,0.1)" stroke="white" stroke-width="2.5" class="pitch-hotspot"/>
+
+                            <!-- AREA INTERAKTIF 4: Titik Penalti -->
+                            <circle onclick="showPitchInfo('titik', this)" cx="85" cy="190" r="10" fill="rgba(250,204,21,0.3)" stroke="white" stroke-width="2" class="pitch-hotspot"/>
+                            <circle cx="85" cy="190" r="3.5" fill="white" pointer-events="none"/>
+                            <circle onclick="showPitchInfo('titik', this)" cx="515" cy="190" r="10" fill="rgba(250,204,21,0.3)" stroke="white" stroke-width="2" class="pitch-hotspot"/>
+                            <circle cx="515" cy="190" r="3.5" fill="white" pointer-events="none"/>
+
+                            <!-- Busur Penalti -->
+                            <path d="M 115 155 A 45 45 0 0 1 115 225" fill="none" stroke="white" stroke-width="2.5" pointer-events="none"/>
+                            <path d="M 485 155 A 45 45 0 0 0 485 225" fill="none" stroke="white" stroke-width="2.5" pointer-events="none"/>
+
+                            <!-- AREA INTERAKTIF 5: Gawang Kiri & Kanan -->
+                            <rect onclick="showPitchInfo('gawang', this)" x="10" y="165" width="15" height="50" fill="rgba(255,255,255,0.25)" stroke="white" stroke-width="3" class="pitch-hotspot"/>
+                            <rect onclick="showPitchInfo('gawang', this)" x="575" y="165" width="15" height="50" fill="rgba(255,255,255,0.25)" stroke="white" stroke-width="3" class="pitch-hotspot"/>
+
+                            <!-- AREA INTERAKTIF 6: Area Tendangan Sudut (Corner) -->
+                            <circle onclick="showPitchInfo('sudut', this)" cx="25" cy="20" r="16" fill="rgba(250,204,21,0.25)" stroke="white" stroke-width="2" class="pitch-hotspot"/>
+                            <circle onclick="showPitchInfo('sudut', this)" cx="575" cy="20" r="16" fill="rgba(250,204,21,0.25)" stroke="white" stroke-width="2" class="pitch-hotspot"/>
+                            <circle onclick="showPitchInfo('sudut', this)" cx="25" cy="360" r="16" fill="rgba(250,204,21,0.25)" stroke="white" stroke-width="2" class="pitch-hotspot"/>
+                            <circle onclick="showPitchInfo('sudut', this)" cx="575" cy="360" r="16" fill="rgba(250,204,21,0.25)" stroke="white" stroke-width="2" class="pitch-hotspot"/>
+
+                            <!-- Label Ukuran Lapangan -->
+                            <text x="300" y="13" fill="white" font-size="11" font-weight="bold" text-anchor="middle">Panjang: 90 m – 120 m (Standar Internasional: 100 – 110 m)</text>
+                            <text x="588" y="190" fill="white" font-size="11" font-weight="bold" text-anchor="middle" transform="rotate(90 588 190)">Lebar: 45 m – 90 m</text>
+                        </svg>
+                    </div>
+
+                    <!-- Kotak Penjelasan Area Terpilih -->
+                    <div id="pitch-info-card" class="bg-slate-50 border-2 border-green-500 rounded-2xl p-5 h-full flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-1 bg-green-600 text-white text-xs font-bold rounded-md mb-2" id="pitch-badge">Area Terpilih</span>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2" id="pitch-title">Lingkaran Tengah (Center Circle)</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4" id="pitch-desc">
+                                Memiliki jari-jari <strong>9,15 meter</strong>. Digunakan sebagai tempat memulai pertandingan (<em>kick-off</em>) pada awal babak pertama, babak kedua, serta setelah terjadinya gol. Pemain lawan harus berada di luar lingkaran ini saat bola ditendang.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200">
+                            <p class="text-xs font-semibold text-slate-500 mb-2">Pilih cepat bagian lain:</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="triggerPitchBtn('tengah')" class="text-xs bg-white border border-slate-300 hover:border-green-600 px-2.5 py-1 rounded-lg font-medium">Lingkaran Tengah</button>
+                                <button onclick="triggerPitchBtn('penalti')" class="text-xs bg-white border border-slate-300 hover:border-green-600 px-2.5 py-1 rounded-lg font-medium">Kotak Penalti</button>
+                                <button onclick="triggerPitchBtn('titik')" class="text-xs bg-white border border-slate-300 hover:border-green-600 px-2.5 py-1 rounded-lg font-medium">Titik Putih</button>
+                                <button onclick="triggerPitchBtn('gawang')" class="text-xs bg-white border border-slate-300 hover:border-green-600 px-2.5 py-1 rounded-lg font-medium">Gawang</button>
+                                <button onclick="triggerPitchBtn('sudut')" class="text-xs bg-white border border-slate-300 hover:border-green-600 px-2.5 py-1 rounded-lg font-medium">Area Sudut</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Ukuran Bola & Perlengkapan Pemain -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Spesifikasi Bola -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2.5 bg-blue-100 text-blue-700 rounded-xl">
+                            <i data-lucide="circle-dot" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800">Standar Bola Sepak (Ukuran 5)</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <span>Bentuk & Bahan</span>
+                            <span class="font-bold text-slate-800">Bulat, Kulit / Sintetis</span>
+                        </li>
+                        <li class="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <span>Keliling Lingkaran Bola</span>
+                            <span class="font-bold text-slate-800">68 cm – 70 cm</span>
+                        </li>
+                        <li class="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <span>Berat Bola</span>
+                            <span class="font-bold text-slate-800">410 gram – 450 gram</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span>Tekanan Udara</span>
+                            <span class="font-bold text-slate-800">0,6 – 1,1 atm</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Perlengkapan Wajib Pemain -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2.5 bg-amber-100 text-amber-700 rounded-xl">
+                            <i data-lucide="shirt" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800">Perlengkapan Wajib Pemain</h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <p class="font-bold text-slate-800">1. Jersey & Celana</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Warna seragam tim berbeda dengan lawan & wasit.</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <p class="font-bold text-slate-800">2. Kaos Kaki Panjang</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Harus menutupi pelindung tulang kering sepenuhnya.</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <p class="font-bold text-slate-800">3. Pelindung Kaki (Shinguard)</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Wajib dipakai untuk mencegah cedera benturan.</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <p class="font-bold text-slate-800">4. Sepatu Bola (Pul)</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Memiliki pul/stud agar tidak terpeleset di rumput.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 3: TEKNIK DASAR PERMAINAN SEPAK BOLA
+             ========================================================= -->
+        <section id="content-teknik" class="tab-content space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-2">5 Teknik Dasar Sepak Bola</h2>
+                <p class="text-sm text-slate-600">Pilih salah satu teknik dasar di bawah ini untuk mempelajari langkah-langkah pelaksanaannya secara lengkap.</p>
+
+                <!-- Sub-Tab Pilihan Teknik -->
+                <div class="flex flex-wrap gap-2 mt-4">
+                    <button onclick="selectSkill('passing')" id="skill-btn-passing" class="skill-btn px-4 py-2 rounded-xl text-sm font-bold bg-green-600 text-white shadow-sm transition-all">
+                        1. Menendang (Passing)
+                    </button>
+                    <button onclick="selectSkill('control')" id="skill-btn-control" class="skill-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        2. Menghentikan (Control)
+                    </button>
+                    <button onclick="selectSkill('dribbling')" id="skill-btn-dribbling" class="skill-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        3. Menggiring (Dribbling)
+                    </button>
+                    <button onclick="selectSkill('heading')" id="skill-btn-heading" class="skill-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        4. Menyundul (Heading)
+                    </button>
+                    <button onclick="selectSkill('goalkeeping')" id="skill-btn-goalkeeping" class="skill-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        5. Menangkap Bola (Kiper)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Area Detail Teknik Dasar (Diisi Dinamis oleh JS) -->
+            <div id="skill-detail-container" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <!-- Konten default saat dimuat -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 4: PERATURAN DASAR PERMAINAN
+             ========================================================= -->
+        <section id="content-peraturan" class="tab-content space-y-6">
+            <!-- Ringkasan Angka Penting -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-center">
+                    <p class="text-xs font-bold text-slate-500 uppercase">Jumlah Pemain</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-green-600 my-1">11 Orang</p>
+                    <p class="text-xs text-slate-500">Minimal 7 pemain agar sah bertanding</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-center">
+                    <p class="text-xs font-bold text-slate-500 uppercase">Durasi Waktu</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-blue-600 my-1">2 x 45 Menit</p>
+                    <p class="text-xs text-slate-500">Istirahat maksimal 15 menit</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-center">
+                    <p class="text-xs font-bold text-slate-500 uppercase">Perangkat Wasit</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-amber-600 my-1">1 + 2</p>
+                    <p class="text-xs text-slate-500">1 Wasit Utama & 2 Asisten (Hakim Garis)</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-center">
+                    <p class="text-xs font-bold text-slate-500 uppercase">Pergantian Pemain</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-purple-600 my-1">Maks. 5</p>
+                    <p class="text-xs text-slate-500">Dalam pertandingan resmi FIFA</p>
+                </div>
+            </div>
+
+            <!-- Hukuman Kartu Kuning & Merah -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-yellow-50 border-2 border-yellow-300 rounded-2xl p-6 flex items-start gap-4">
+                    <div class="w-12 h-16 bg-yellow-400 rounded-lg shadow-md flex-shrink-0 border border-yellow-500"></div>
+                    <div>
+                        <h3 class="text-lg font-bold text-yellow-950 mb-1">Kartu Kuning (Peringatan)</h3>
+                        <p class="text-sm text-yellow-900 leading-relaxed mb-2">
+                            Diberikan wasit sebagai tanda <strong>peringatan keras</strong> kepada pemain yang melakukan pelanggaran cukup berat atau perilaku tidak sportif.
+                        </p>
+                        <ul class="text-xs text-yellow-800 list-disc list-inside space-y-1">
+                            <li>Menjatuhkan lawan secara sengaja (tekel terlambat).</li>
+                            <li>Menarik baju lawan atau mengulur-ulur waktu.</li>
+                            <li>Memprotes keputusan wasit secara berlebihan.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-red-50 border-2 border-red-300 rounded-2xl p-6 flex items-start gap-4">
+                    <div class="w-12 h-16 bg-red-600 rounded-lg shadow-md flex-shrink-0 border border-red-700"></div>
+                    <div>
+                        <h3 class="text-lg font-bold text-red-950 mb-1">Kartu Merah (Pengusiran)</h3>
+                        <p class="text-sm text-red-900 leading-relaxed mb-2">
+                            Pemain <strong>harus keluar lapangan</strong> dan tidak boleh digantikan oleh pemain cadangan (tim bermain dengan 10 orang).
+                        </p>
+                        <ul class="text-xs text-red-800 list-disc list-inside space-y-1">
+                            <li>Menerima 2 kali kartu kuning dalam satu pertandingan.</li>
+                            <li>Melakukan pelanggaran sangat berbahaya/kasar.</li>
+                            <li>Menghalangi peluang gol pasti lawan dengan tangan (<em>handball</em>).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Istilah Tendangan & Offside -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <h3 class="text-lg sm:text-xl font-bold text-slate-800 mb-4">Peraturan Situasi Permainan yang Wajib Diketahui</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <h4 class="font-bold text-green-700 mb-1">1. Tendangan Sudut (Corner Kick)</h4>
+                        <p class="text-sm text-slate-600">Terjadi apabila bola keluar melewati garis gawang dan terakhir kali disentuh oleh <strong>pemain bertahan</strong>.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <h4 class="font-bold text-green-700 mb-1">2. Tendangan Gawang (Goal Kick)</h4>
+                        <p class="text-sm text-slate-600">Terjadi apabila bola keluar melewati garis gawang dan terakhir kali disentuh oleh <strong>pemain penyerang</strong>.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <h4 class="font-bold text-green-700 mb-1">3. Lemparan ke Dalam (Throw-in)</h4>
+                        <p class="text-sm text-slate-600">Dilakukan saat bola keluar melewati garis samping lapangan. Bola dilempar dengan <strong>kedua tangan dari atas kepala</strong> dan kedua kaki menapak tanah.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <h4 class="font-bold text-green-700 mb-1">4. Tendangan Penalti (Penalty Kick)</h4>
+                        <p class="text-sm text-slate-600">Hukuman tendangan dari titik putih (jarak 11 meter) karena pemain bertahan melakukan pelanggaran atau <em>handball</em> di dalam <strong>kotak penalti sendiri</strong>.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 md:col-span-2">
+                        <h4 class="font-bold text-amber-900 mb-1 flex items-center gap-1.5">
+                            <i data-lucide="flag" class="w-4 h-4"></i> 5. Peraturan Offside (Dasar)
+                        </h4>
+                        <p class="text-sm text-amber-950 leading-relaxed">
+                            Seorang pemain penyerang dinyatakan <strong>offside</strong> apabila saat bola dioper oleh rekannya, posisi pemain tersebut berada <strong>lebih dekat ke garis gawang lawan</strong> dibandingkan bola dan pemain bertahan kedua terakhir (biasanya bek terakhir, karena pemain terakhir adalah kiper) di area pertahanan lawan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 5: KUIS INTERAKTIF
+             ========================================================= -->
+        <section id="content-kuis" class="tab-content">
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <!-- Header Kuis -->
+                <div id="quiz-header" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-200">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Kuis Evaluasi PJOK Kelas 7</h2>
+                        <p class="text-sm text-slate-500">Uji pemahamanmu tentang materi sepak bola!</p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3.5 py-1.5 rounded-xl font-bold text-sm self-start">
+                        <span>Soal</span>
+                        <span id="quiz-progress-text">1 / 7</span>
+                    </div>
+                </div>
+
+                <!-- Area Pertanyaan -->
+                <div id="quiz-body">
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full mb-6 overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-green-600 h-full transition-all duration-300" style="width: 14.28%"></div>
+                    </div>
+
+                    <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-800 mb-5 leading-snug">
+                        Memuat pertanyaan...
+                    </h3>
+
+                    <div id="options-container" class="space-y-3 mb-6">
+                        <!-- Pilihan jawaban dirender JS -->
+                    </div>
+
+                    <!-- Kotak Pembahasan Singkat -->
+                    <div id="explanation-box" class="hidden p-4 rounded-xl mb-6 text-sm leading-relaxed border">
+                        <p id="explanation-status" class="font-bold mb-1"></p>
+                        <p id="explanation-text"></p>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button id="next-btn" onclick="nextQuestion()" disabled class="px-6 py-3 rounded-xl font-bold text-sm bg-slate-300 text-slate-500 cursor-not-allowed transition-all flex items-center gap-2">
+                            <span>Soal Selanjutnya</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Layar Hasil Akhir Kuis -->
+                <div id="quiz-result" class="hidden text-center py-6 space-y-5">
+                    <div id="result-icon-wrapper" class="w-20 h-20 mx-auto rounded-full flex items-center justify-center bg-green-100 text-green-600">
+                        <i data-lucide="trophy" class="w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold uppercase tracking-wider text-slate-500">Skor Akhir Kamu</p>
+                        <p id="final-score" class="text-5xl font-extrabold text-green-600 my-2">100</p>
+                        <p id="result-message" class="text-base font-medium text-slate-700 max-w-md mx-auto">
+                            Luar biasa! Pemahamanmu tentang permainan sepak bola sangat baik.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4 max-w-sm mx-auto border border-slate-200 flex justify-around text-sm">
+                        <div>
+                            <p class="text-slate-500">Benar</p>
+                            <p id="correct-count" class="font-bold text-green-600 text-lg">7</p>
+                        </div>
+                        <div class="border-l border-slate-200"></div>
+                        <div>
+                            <p class="text-slate-500">Salah</p>
+                            <p id="wrong-count" class="font-bold text-red-600 text-lg">0</p>
+                        </div>
+                    </div>
+                    <button onclick="restartQuiz()" class="inline-flex items-center gap-2 px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl shadow-md transition-all">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Ulangi Kuis</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+            <p class="font-medium text-slate-300">Media Pembelajaran Interaktif PJOK • Kelas 7 SMP</p>
+            <p>Tetap semangat berolahraga & junjung tinggi sportivitas!</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // ==========================================
+        // 1. LOGIKA NAVIGASI TAB UTAMA
+        // ==========================================
+        function switchTab(tabId) {
+            // Sembunyikan semua konten tab
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Reset style semua tombol navigasi
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-green-600', 'text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+
+            // Tampilkan tab yang dipilih
+            document.getElementById('content-' + tabId).classList.add('active');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+            activeBtn.classList.add('bg-green-600', 'text-white', 'shadow-sm');
+        }
+
+        // ==========================================
+        // 2. LOGIKA DIAGRAM LAPANGAN INTERAKTIF (SVG)
+        // ==========================================
+        const pitchData = {
+            tengah: {
+                badge: "Area Kick-Off",
+                title: "Lingkaran Tengah (Center Circle)",
+                desc: "Memiliki jari-jari 9,15 meter. Digunakan sebagai tempat memulai pertandingan (kick-off) pada awal babak pertama, babak kedua, serta setelah terjadinya gol. Pemain lawan wajib berada di luar lingkaran ini hingga bola ditendang."
+            },
+            penalti: {
+                badge: "Area Terlarang (16 Meter)",
+                title: "Kotak Penalti (Penalty Box)",
+                desc: "Berukuran panjang 40,32 meter dan lebar 16,5 meter. Di dalam area ini penjaga gawang (kiper) diperbolehkan menangkap bola dengan tangan. Jika pemain bertahan melanggar lawan di area ini, wasit memberikan hukuman tendangan penalti."
+            },
+            kiper: {
+                badge: "Area Kiper (6 Meter)",
+                title: "Kotak Gawang (Goal Area)",
+                desc: "Berukuran panjang 18,32 meter dan lebar 5,5 meter dari tiang gawang. Area ini berfungsi sebagai tempat meletakkan bola saat melakukan tendangan gawang (goal kick) setelah bola keluar melewati garis akhir oleh lawan."
+            },
+            titik: {
+                badge: "Jarak 11 Meter",
+                title: "Titik Putih (Penalty Spot)",
+                desc: "Berjarak tepat 11 meter (12 yard) di depan garis gawang bagian tengah. Titik ini menjadi tempat meletakkan bola saat eksekusi tendangan penalti berlangsung."
+            },
+            gawang: {
+                badge: "Target Utama",
+                title: "Gawang Sepak Bola (Goal)",
+                desc: "Terdiri dari dua tiang vertikal dan satu mistar horizontal berwarna putih dengan lebar 7,32 meter dan tinggi 2,44 meter, dilengkapi jaring di bagian belakangnya. Gol sah apabila seluruh bagian bola melewati garis gawang."
+            },
+            sudut: {
+                badge: "Jari-jari 1 Meter",
+                title: "Area Tendangan Sudut (Corner Arc)",
+                desc: "Berada di keempat sudut lapangan dengan seperempat lingkaran berjari-jari 1 meter dan bendera sudut setinggi minimal 1,5 meter. Tempat melakukan tendangan sudut saat bola keluar garis gawang setelah menyentuh pemain bertahan."
+            }
+        };
+
+        function showPitchInfo(key, element) {
+            const info = pitchData[key];
+            if (!info) return;
+
+            // Update teks panel informasi
+            document.getElementById('pitch-badge').textContent = info.badge;
+            document.getElementById('pitch-title').textContent = info.title;
+            document.getElementById('pitch-desc').textContent = info.desc;
+
+            // Highlight elemen SVG yang diklik
+            document.querySelectorAll('.pitch-hotspot').forEach(el => el.classList.remove('selected'));
+            if (element) {
+                element.classList.add('selected');
+            }
+        }
+
+        function triggerPitchBtn(key) {
+            showPitchInfo(key, null);
+        }
+
+        // ==========================================
+        // 3. LOGIKA MATERI TEKNIK DASAR SEPAK BOLA
+        // ==========================================
+        const skillsData = {
+            passing: {
+                title: "Menendang & Mengoper Bola (Kicking & Passing)",
+                subtitle: "Teknik paling dominan dalam sepak bola untuk mengalirkan bola ke teman atau menembak ke gawang.",
+                types: [
+                    { name: "Kaki Bagian Dalam", desc: "Paling akurat untuk operan jarak pendek dan menengah (passing mendatar)." },
+                    { name: "Punggung Kaki (Kura-kura)", desc: "Menghasilkan tendangan keras dan lurus, cocok untuk menembak ke gawang (shooting)." },
+                    { name: "Kaki Bagian Luar", desc: "Digunakan untuk operan melengkung atau mengecoh lawan." }
+                ],
+                steps: [
+                    "Berdiri menghadap arah sasaran dengan pandangan fokus ke bola dan target.",
+                    "Letakkan kaki tumpu di samping bola dengan jarak sekitar 10–15 cm, lutut sedikit ditekuk.",
+                    "Tarik kaki yang akan menendang ke belakang, lalu ayunkan ke depan mengenai bagian tengah bola.",
+                    "Lanjutkan gerakan ayunan kaki (follow through) agar bola melaju stabil dan akurat."
+                ],
+                tip: "Jangan menendang bola menggunakan ujung jari kaki (cucuk) karena arah bola sulit dikontrol dan berisiko membuat jari kaki cedera."
+            },
+            control: {
+                title: "Menghentikan / Mengontrol Bola (Stopping / Controlling)",
+                subtitle: "Kemampuan meredam laju bola agar bola jatuh dekat dengan kaki dan siap dimainkan kembali.",
+                types: [
+                    { name: "Telapak Kaki (Sol)", desc: "Efektif untuk menghentikan bola yang datang menggelinding pelan." },
+                    { name: "Kaki Bagian Dalam", desc: "Paling sering digunakan untuk mengontrol bola datar maupun bola memantul." },
+                    { name: "Paha & Dada", desc: "Digunakan untuk mengontrol bola yang datang melambung di udara." }
+                ],
+                steps: [
+                    "Posisikan tubuh menghadap datangnya bola dengan kedua tangan terbuka menjaga keseimbangan.",
+                    "Angkat sedikit kaki yang akan menerima bola menyongsong arah datangnya bola.",
+                    "Saat bola menyentuh kaki, tarik kaki sedikit ke belakang mengikuti arah bola untuk meredam pantulannya.",
+                    "Pastikan bola berhenti tepat di depan jangkauan kaki agar tidak direbut lawan."
+                ],
+                tip: "Rilekskan pergelangan kaki saat menyentuh bola. Jika kaki terlalu kaku, bola akan memantul jauh!"
+            },
+            dribbling: {
+                title: "Menggiring Bola (Dribbling)",
+                subtitle: "Teknik membawa bola dengan kaki sambil berlari untuk melewati lawan atau mencari ruang kosong.",
+                types: [
+                    { name: "Dribbling dengan Kaki Bagian Dalam", desc: "Cocok untuk mengontrol bola rapat saat dikawal ketat oleh lawan." },
+                    { name: "Dribbling dengan Punggung Kaki", desc: "Cocok untuk berlari cepat (speed dribbling) di ruang terbuka." },
+                    { name: "Dribbling dengan Kaki Bagian Luar", desc: "Memudahkan mengubah arah gerak ke samping secara cepat." }
+                ],
+                steps: [
+                    "Condongkan badan sedikit ke depan dengan lutut sedikit ditekuk agar lincah bergerak.",
+                    "Dorong bola secara perlahan dengan sentuhan lembut dan terputus-putus.",
+                    "Jaga jarak bola tetap dekat dengan kaki (maksimal satu langkah lari).",
+                    "Biasakan pandangan tidak hanya menunduk ke bola, tetapi juga melirik posisi teman dan lawan."
+                ],
+                tip: "Gunakan kedua kaki (kanan dan kiri) secara bergantian saat berlatih dribbling agar sulit ditebak oleh lawan."
+            },
+            heading: {
+                title: "Menyundul Bola (Heading)",
+                subtitle: "Teknik memainkan bola menggunakan kepala untuk mengoper, menghalau serangan, atau mencetak gol.",
+                types: [
+                    { name: "Heading Tanpa Lompatan", desc: "Dilakukan saat bola datang setinggi kepala dalam posisi berdiri." },
+                    { name: "Heading dengan Lompatan", desc: "Dilakukan untuk menjangkau bola udara yang tinggi di depan gawang." }
+                ],
+                steps: [
+                    "Perhatikan arah datangnya bola di udara dan posisikan tubuh tepat di bawah lintasan bola.",
+                    "Lentingkan badan sedikit ke belakang dengan otot leher dikuatkan.",
+                    "Ayunkan badan dan kepala ke depan menyongsong bola.",
+                    "Perkenaan bola harus tepat pada bagian DAHI (kening), dengan mata tetap terbuka."
+                ],
+                tip: "Selalu gunakan bagian DAHI (bukan ubun-ubun/puncak kepala) dan buka mata agar arah sundulan akurat serta tidak pusing."
+            },
+            goalkeeping: {
+                title: "Menangkap & Menghalau Bola (Goalkeeping)",
+                subtitle: "Teknik khusus bagi penjaga gawang (kiper) untuk menjaga gawang dari kebobolan.",
+                types: [
+                    { name: "Menangkap Bola Menyusur Tanah", desc: "Berlutut satu kaki atau merapatkan kedua tungkai agar bola tidak lolos di sela kaki." },
+                    { name: "Menangkap Bola Setinggi Dada", desc: "Membentuk huruf 'W' dengan kedua ibu jari dan telunjuk di belakang bola." },
+                    { name: "Menepis / Meninju Bola", desc: "Dilakukan jika bola terlalu tinggi atau sulit ditangkap dengan sempurna." }
+                ],
+                steps: [
+                    "Berdiri siap di depan gawang dengan kaki dibuka selebar bahu dan lutut sedikit ditekuk.",
+                    "Posisikan kedua tangan di depan badan dengan telapak tangan menghadap bola.",
+                    "Tangkap bola dengan kedua tangan dan segera dekap bola ke dada agar aman dari sambaran lawan."
+                ],
+                tip: "Kiper hanya boleh menangkap bola menggunakan tangan di dalam kotak penalti (16 meter) miliknya sendiri."
+            }
+        };
+
+        function selectSkill(skillKey) {
+            // Update tampilan tombol sub-tab
+            document.querySelectorAll('.skill-btn').forEach(btn => {
+                btn.classList.remove('bg-green-600', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+            });
+            const activeBtn = document.getElementById('skill-btn-' + skillKey);
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+            activeBtn.classList.add('bg-green-600', 'text-white', 'shadow-sm');
+
+            // Render detail teknik
+            const data = skillsData[skillKey];
+            const container = document.getElementById('skill-detail-container');
+
+            const typesHtml = data.types.map(t => `
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <p class="font-bold text-slate-800 text-sm mb-1">${t.name}</p>
+                    <p class="text-xs text-slate-600 leading-relaxed">${t.desc}</p>
+                </div>
+            `).join('');
+
+            const stepsHtml = data.steps.map((step, idx) => `
+                <li class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-green-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">${idx + 1}</span>
+                    <span class="text-sm text-slate-700 leading-relaxed">${step}</span>
+                </li>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-800">${data.title}</h3>
+                    <p class="text-sm text-slate-600 mt-1">${data.subtitle}</p>
+                </div>
+
+                <div class="mb-6">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Variasi Pelaksanaan:</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        ${typesHtml}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                    <div class="lg:col-span-2">
+                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Langkah-Langkah Melakukan:</h4>
+                        <ol class="space-y-3">
+                            ${stepsHtml}
+                        </ol>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+                        <p class="font-bold text-amber-900 text-sm mb-1.5 flex items-center gap-1.5">
+                            <span>💡 Tips Penting Kelas 7:</span>
+                        </p>
+                        <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">${data.tip}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Muat teknik pertama secara default
+        selectSkill('passing');
+
+        // ==========================================
+        // 4. LOGIKA KUIS INTERAKTIF (7 SOAL)
+        // ==========================================
+        const quizQuestions = [
+            {
+                question: "Berapakah jumlah pemain inti dalam satu regu permainan sepak bola yang berada di lapangan?",
+                options: ["9 pemain", "10 pemain", "11 pemain", "12 pemain"],
+                answer: 2,
+                explanation: "Setiap regu sepak bola dimainkan oleh 11 pemain inti di lapangan, yang terdiri dari 10 pemain lapangan dan 1 penjaga gawang (kiper)."
+            },
+            {
+                question: "Organisasi induk sepak bola di Indonesia adalah PSSI yang didirikan pada tanggal 19 April 1930 oleh...",
+                options: ["Ir. Soekarno", "Ir. Soeratin Sosrosoegondo", "Ki Hajar Dewantara", "Drs. Mohammad Hatta"],
+                answer: 1,
+                explanation: "PSSI (Persatuan Sepak Bola Seluruh Indonesia) didirikan di Yogyakarta pada 19 April 1930 dengan ketua pertamanya Ir. Soeratin Sosrosoegondo."
+            },
+            {
+                question: "Bagian kaki yang paling tepat dan akurat digunakan untuk melakukan operan jarak pendek mendatar (short passing) adalah...",
+                options: ["Ujung jari kaki", "Tumit kaki", "Kaki bagian dalam", "Telapak kaki"],
+                answer: 2,
+                explanation: "Kaki bagian dalam memiliki bidang sentuh yang luas dan rata sehingga sangat akurat untuk mengoper bola mendatar jarak pendek."
+            },
+            {
+                question: "Saat melakukan teknik menyundul bola (heading), perkenaan bola yang benar dan aman adalah pada bagian...",
+                options: ["Ubun-ubun (puncak kepala)", "Dahi (kening)", "Bagian belakang kepala", "Pelipis samping"],
+                answer: 1,
+                explanation: "Bagian dahi merupakan tulang tengkorak yang paling kuat dan datar sehingga aman serta menghasilkan arah sundulan yang akurat."
+            },
+            {
+                question: "Berapakah lama waktu normal pertandingan sepak bola resmi dalam dua babak?",
+                options: ["2 x 30 menit", "2 x 35 menit", "2 x 40 menit", "2 x 45 menit"],
+                answer: 3,
+                explanation: "Pertandingan sepak bola berlangsung selama 2 babak dengan durasi masing-masing babak 45 menit (total 90 menit) dan istirahat maksimal 15 menit."
+            },
+            {
+                question: "Apabila bola keluar melewati garis gawang dan terakhir kali disentuh oleh pemain bertahan, maka hukuman yang diberikan wasit adalah...",
+                options: ["Tendangan gawang (goal kick)", "Tendangan sudut (corner kick)", "Lemparan ke dalam (throw-in)", "Tendangan penalti"],
+                answer: 1,
+                explanation: "Jika pemain bertahan menyentuh bola terakhir sebelum melewati garis gawangnya sendiri, tim penyerang mendapatkan tendangan sudut (corner kick)."
+            },
+            {
+                question: "Apa sanksi yang diterima seorang pemain apabila mendapatkan dua kali kartu kuning dalam satu pertandingan?",
+                options: ["Mendapat peringatan lisan saja", "Digantikan oleh pemain cadangan", "Mendapat kartu merah dan harus keluar lapangan", "Tim lawan mendapat tendangan penalti"],
+                answer: 2,
+                explanation: "Akumulasi 2 kartu kuning dalam satu pertandingan otomatis berujung kartu merah. Pemain harus keluar lapangan dan tidak boleh digantikan pemain lain."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let hasAnswered = false;
+
+        function loadQuestion() {
+            hasAnswered = false;
+            const currentQ = quizQuestions[currentQuestionIndex];
+
+            // Update progres
+            document.getElementById('quiz-progress-text').textContent = `${currentQuestionIndex + 1} / ${quizQuestions.length}`;
+            const progressPercent = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+            // Tampilkan soal
+            document.getElementById('question-text').textContent = `${currentQuestionIndex + 1}. ${currentQ.question}`;
+
+            // Sembunyikan pembahasan & disable tombol next
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = true;
+            nextBtn.className = "px-6 py-3 rounded-xl font-bold text-sm bg-slate-300 text-slate-500 cursor-not-allowed transition-all flex items-center gap-2";
+            nextBtn.querySelector('span').textContent = currentQuestionIndex === quizQuestions.length - 1 ? "Lihat Skor Akhir" : "Soal Selanjutnya";
+
+            // Render pilihan jawaban
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            currentQ.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-green-500 hover:bg-green-50/50 transition-all flex items-center gap-3 font-medium text-slate-700";
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold flex items-center justify-center flex-shrink-0 text-sm">${letters[index]}</span>
+                    <span>${opt}</span>
+                `;
+                btn.onclick = () => selectAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIndex, selectedBtn) {
+            if (hasAnswered) return;
+            hasAnswered = true;
+
+            const currentQ = quizQuestions[currentQuestionIndex];
+            const isCorrect = selectedIndex === currentQ.answer;
+            const allOptionBtns = document.querySelectorAll('.option-btn');
+
+            if (isCorrect) {
+                score++;
+                selectedBtn.classList.remove('border-slate-200', 'hover:border-green-500');
+                selectedBtn.classList.add('border-green-600', 'bg-green-50', 'text-green-900');
+                selectedBtn.querySelector('span:first-child').classList.add('bg-green-600', 'text-white');
+            } else {
+                selectedBtn.classList.remove('border-slate-200', 'hover:border-green-500');
+                selectedBtn.classList.add('border-red-500', 'bg-red-50', 'text-red-900');
+                selectedBtn.querySelector('span:first-child').classList.add('bg-red-600', 'text-white');
+
+                // Tandai jawaban yang benar
+                const correctBtn = allOptionBtns[currentQ.answer];
+                correctBtn.classList.remove('border-slate-200');
+                correctBtn.classList.add('border-green-600', 'bg-green-50', 'text-green-900');
+                correctBtn.querySelector('span:first-child').classList.add('bg-green-600', 'text-white');
+            }
+
+            // Nonaktifkan klik ulang pada semua opsi
+            allOptionBtns.forEach(b => b.style.cursor = 'default');
+
+            // Tampilkan pembahasan
+            const expBox = document.getElementById('explanation-box');
+            const expStatus = document.getElementById('explanation-status');
+            const expText = document.getElementById('explanation-text');
+
+            expBox.classList.remove('hidden', 'bg-green-50', 'border-green-300', 'text-green-900', 'bg-red-50', 'border-red-300', 'text-red-900');
+            if (isCorrect) {
+                expBox.classList.add('bg-green-50', 'border-green-300', 'text-green-900');
+                expStatus.textContent = "✅ Jawaban Kamu Benar!";
+            } else {
+                expBox.classList.add('bg-red-50', 'border-red-300', 'text-red-900');
+                expStatus.textContent = "❌ Kurang Tepat!";
+            }
+            expText.textContent = currentQ.explanation;
+
+            // Aktifkan tombol lanjut
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = false;
+            nextBtn.className = "px-6 py-3 rounded-xl font-bold text-sm bg-green-600 hover:bg-green-700 text-white shadow-md cursor-pointer transition-all flex items-center gap-2";
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                showFinalResult();
+            }
+        }
+
+        function showFinalResult() {
+            document.getElementById('quiz-body').classList.add('hidden');
+            document.getElementById('quiz-header').classList.add('hidden');
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.classList.remove('hidden');
+
+            const finalScore = Math.round((score / quizQuestions.length) * 100);
+            document.getElementById('final-score').textContent = finalScore;
+            document.getElementById('correct-count').textContent = score;
+            document.getElementById('wrong-count').textContent = quizQuestions.length - score;
+
+            const msgEl = document.getElementById('result-message');
+            if (finalScore >= 85) {
+                msgEl.textContent = "Hebat sekali! Kamu sudah menguasai materi permainan sepak bola kelas 7 dengan sangat baik.";
+            } else if (finalScore >= 60) {
+                msgEl.textContent = "Bagus! Pemahamanmu sudah cukup baik, coba baca ulang bagian peraturan dan teknik dasar untuk hasil sempurna.";
+            } else {
+                msgEl.textContent = "Tetap semangat! Yuk baca kembali materi di tab sebelumnya lalu coba ulangi kuis ini.";
+            }
+            lucide.createIcons();
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-body').classList.remove('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Inisialisasi soal pertama
+        loadQuestion();
+    </script>
+</body>
+</html>
